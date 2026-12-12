@@ -1025,6 +1025,28 @@ namespace TombLib.LevelData.IO
                     {
                         room.Properties.AmbientLight = chunkIO.ReadChunkVector3(chunkSize2);
                     }
+                    else if (id2 == Prj2Chunks.AshaWaterFogEnabled)
+                        room.Properties.AshaWaterFogEnabled = chunkIO.ReadChunkBool(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterFogDensity)
+                        room.Properties.AshaWaterFogDensity = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterVisibility)
+                        room.Properties.AshaWaterVisibility = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterAbsorption)
+                        room.Properties.AshaWaterAbsorption = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterCausticColor)
+                        room.Properties.AshaWaterCausticColor = chunkIO.ReadChunkVector3(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterCausticIntensity)
+                        room.Properties.AshaWaterCausticIntensity = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterShimmerIntensity)
+                        room.Properties.AshaWaterShimmerIntensity = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterShimmerSpeed)
+                        room.Properties.AshaWaterShimmerSpeed = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterRayColor)
+                        room.Properties.AshaWaterRayColor = chunkIO.ReadChunkVector3(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterRayIntensity)
+                        room.Properties.AshaWaterRayIntensity = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterLightDepth)
+                        room.Properties.AshaWaterLightDepth = chunkIO.ReadChunkFloat(chunkSize2);
                     else if (id2 == Prj2Chunks.RoomFlagCold)
                         room.Properties.FlagCold = chunkIO.ReadChunkBool(chunkSize2);
                     else if (id2 == Prj2Chunks.RoomFlagNoCaustics)

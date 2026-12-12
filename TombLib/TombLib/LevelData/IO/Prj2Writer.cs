@@ -534,6 +534,20 @@ namespace TombLib.LevelData.IO
 
                         // Write room properties
                         chunkIO.WriteChunkVector3(Prj2Chunks.RoomAmbientLight, room.Properties.AmbientLight);
+                        if (room.Properties.Type == RoomType.Water)
+                        {
+                            chunkIO.WriteChunkBool(Prj2Chunks.AshaWaterFogEnabled, room.Properties.AshaWaterFogEnabled);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterFogDensity, room.Properties.AshaWaterFogDensity);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterVisibility, room.Properties.AshaWaterVisibility);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterAbsorption, room.Properties.AshaWaterAbsorption);
+                            chunkIO.WriteChunkVector3(Prj2Chunks.AshaWaterCausticColor, room.Properties.AshaWaterCausticColor);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterCausticIntensity, room.Properties.AshaWaterCausticIntensity);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterShimmerIntensity, room.Properties.AshaWaterShimmerIntensity);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterShimmerSpeed, room.Properties.AshaWaterShimmerSpeed);
+                            chunkIO.WriteChunkVector3(Prj2Chunks.AshaWaterRayColor, room.Properties.AshaWaterRayColor);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterRayIntensity, room.Properties.AshaWaterRayIntensity);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterLightDepth, room.Properties.AshaWaterLightDepth);
+                        }
                         chunkIO.WriteChunkBool(Prj2Chunks.RoomFlagCold, room.Properties.FlagCold);
                         chunkIO.WriteChunkBool(Prj2Chunks.RoomFlagNoCaustics, room.Properties.FlagNoCaustics);
                         chunkIO.WriteChunkBool(Prj2Chunks.RoomFlagDamage, room.Properties.FlagDamage);

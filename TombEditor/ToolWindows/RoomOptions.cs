@@ -35,6 +35,145 @@ namespace TombEditor.ToolWindows
             base.Dispose(disposing);
         }
 
+
+        // Editing is transactional: Cancel does not mutate the room, and
+        // Reset only affects the working copy until OK is pressed.
+        private void butAshaWaterProperties_Click(object sender, EventArgs e)
+        {
+            var room = _editor.SelectedRoom;
+            if (room == null || room.Properties.Type != RoomType.Water ||
+                _editor.Level.Settings.GameVersion.Native() != TRVersion.Game.TR4)
+                return;
+
+            var working = room.Properties.Clone();
+            using var dialog = new System.Windows.Forms.Form
+            {
+                Text = "Asha Water Properties",
+                ClientSize = new System.Drawing.Size(460, 510),
+                StartPosition = System.Windows.Forms.FormStartPosition.CenterParent,
+                FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog,
+                MinimizeBox = false, MaximizeBox = false, ShowInTaskbar = false,
+                BackColor = System.Drawing.Color.FromArgb(48, 48, 48),
+                ForeColor = System.Drawing.Color.Gainsboro,
+                AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+            };
+            var grid = new System.Windows.Forms.TableLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Fill, ColumnCount = 2,
+                AutoScroll = true, Padding = new System.Windows.Forms.Padding(12)
+            };
+            grid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 65));
+            grid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35));
+            dialog.Controls.Add(grid);
+            var resetActions = new List<Action<RoomProperties>>();
+            void Row(string label, System.Windows.Forms.Control control)
+            {
+                int row = grid.RowCount++;
+                grid.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 33));
+                grid.Controls.Add(new System.Windows.Forms.Label
+                {
+                    Text = label, AutoSize = true,
+                    Anchor = System.Windows.Forms.AnchorStyles.Left
+                }, 0, row);
+                control.Dock = System.Windows.Forms.DockStyle.Fill;
+                grid.Controls.Add(control, 1, row);
+            }
+            void Number(string label, float minimum, float maximum, decimal increment,
+                Func<RoomProperties, float> get, Action<RoomProperties, float> set)
+            {
+                var input = new System.Windows.Forms.NumericUpDown
+                {
+                    Minimum = (decimal)minimum, Maximum = (decimal)maximum,
+                    Increment = increment, DecimalPlaces = increment < 1 ? 3 : 0
+                };
+                void Load(RoomProperties p)
+                {
+                    float value = get(p);
+                    input.Value = (decimal)Math.Clamp(float.IsFinite(value) ? value : minimum, minimum, maximum);
+                }
+                Load(working);
+                input.ValueChanged += (s, a) => set(working, (float)input.Value);
+                resetActions.Add(Load);
+                Row(label, input);
+            }
+            void Toggle(string label, Func<RoomProperties, bool> get, Action<RoomProperties, bool> set)
+            {
+                var input = new System.Windows.Forms.CheckBox { Checked = get(working) };
+                input.CheckedChanged += (s, a) => set(working, input.Checked);
+                resetActions.Add(p => input.Checked = get(p));
+                Row(label, input);
+            }
+            void Colour(string label, Func<RoomProperties, Vector3> get, Action<RoomProperties, Vector3> set)
+            {
+                var button = new System.Windows.Forms.Button { Text = "Choose...", UseVisualStyleBackColor = false };
+                int Channel(float value) => (int)Math.Round(255 * Math.Clamp(float.IsFinite(value) ? value : 0, 0, 1));
+                void Load(RoomProperties p)
+                {
+                    var c = get(p);
+                    button.BackColor = System.Drawing.Color.FromArgb(Channel(c.X), Channel(c.Y), Channel(c.Z));
+                    button.ForeColor = button.BackColor.GetBrightness() < 0.5f ? System.Drawing.Color.White : System.Drawing.Color.Black;
+                }
+                Load(working);
+                button.Click += (s, a) =>
+                {
+                    using var picker = new System.Windows.Forms.ColorDialog { Color = button.BackColor, FullOpen = true };
+                    if (picker.ShowDialog(dialog) != System.Windows.Forms.DialogResult.OK) return;
+                    set(working, new Vector3(picker.Color.R / 255.0f, picker.Color.G / 255.0f, picker.Color.B / 255.0f));
+                    Load(working);
+                };
+                resetActions.Add(p => { set(working, get(p)); Load(p); });
+                Row(label, button);
+            }
+            Row("Water tint: existing room ambient", new System.Windows.Forms.Panel
+            {
+                BackColor = panelRoomAmbientLight.BackColor
+            });
+            Toggle("Underwater fog", p => p.AshaWaterFogEnabled, (p, v) => p.AshaWaterFogEnabled = v);
+            Number("Fog density", 0f, 4f, 0.05m, p => p.AshaWaterFogDensity, (p, v) => p.AshaWaterFogDensity = v);
+            Number("Visibility distance (world units)", 256f, 65536f, 256m, p => p.AshaWaterVisibility, (p, v) => p.AshaWaterVisibility = v);
+            Number("Colour absorption", 0f, 4f, 0.05m, p => p.AshaWaterAbsorption, (p, v) => p.AshaWaterAbsorption = v);
+            Colour("Caustic colour", p => p.AshaWaterCausticColor, (p, v) => p.AshaWaterCausticColor = v);
+            Number("Caustic intensity", 0f, 4f, 0.05m, p => p.AshaWaterCausticIntensity, (p, v) => p.AshaWaterCausticIntensity = v);
+            Number("Shimmer intensity", 0f, 1f, 0.01m, p => p.AshaWaterShimmerIntensity, (p, v) => p.AshaWaterShimmerIntensity = v);
+            Number("Shimmer speed", 0f, 4f, 0.05m, p => p.AshaWaterShimmerSpeed, (p, v) => p.AshaWaterShimmerSpeed = v);
+            Colour("Volumetric ray colour", p => p.AshaWaterRayColor, (p, v) => p.AshaWaterRayColor = v);
+            Number("Volumetric ray intensity", 0f, 2f, 0.025m, p => p.AshaWaterRayIntensity, (p, v) => p.AshaWaterRayIntensity = v);
+            Number("Light penetration depth (world units)", 64f, 32768f, 64m, p => p.AshaWaterLightDepth, (p, v) => p.AshaWaterLightDepth = v);
+            var reset = new System.Windows.Forms.Button { Text = "Reset to defaults", AutoSize = true };
+            reset.Click += (s, a) =>
+            {
+                var defaults = new RoomProperties();
+                foreach (var action in resetActions) action(defaults);
+            };
+            var buttons = new System.Windows.Forms.FlowLayoutPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Bottom, Height = 38,
+                FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft
+            };
+            var ok = new System.Windows.Forms.Button { Text = "OK", DialogResult = System.Windows.Forms.DialogResult.OK };
+            var cancel = new System.Windows.Forms.Button { Text = "Cancel", DialogResult = System.Windows.Forms.DialogResult.Cancel };
+            buttons.Controls.Add(ok);
+            buttons.Controls.Add(cancel);
+            buttons.Controls.Add(reset);
+            dialog.Controls.Add(buttons);
+            dialog.AcceptButton = ok;
+            dialog.CancelButton = cancel;
+            if (dialog.ShowDialog(this) != System.Windows.Forms.DialogResult.OK) return;
+            _editor.UndoManager.Push(new List<UndoRedoInstance> { new RoomPropertyUndoInstance(_editor.UndoManager, room) });
+            room.Properties.AshaWaterFogEnabled = working.AshaWaterFogEnabled;
+            room.Properties.AshaWaterFogDensity = working.AshaWaterFogDensity;
+            room.Properties.AshaWaterVisibility = working.AshaWaterVisibility;
+            room.Properties.AshaWaterAbsorption = working.AshaWaterAbsorption;
+            room.Properties.AshaWaterCausticColor = working.AshaWaterCausticColor;
+            room.Properties.AshaWaterCausticIntensity = working.AshaWaterCausticIntensity;
+            room.Properties.AshaWaterShimmerIntensity = working.AshaWaterShimmerIntensity;
+            room.Properties.AshaWaterShimmerSpeed = working.AshaWaterShimmerSpeed;
+            room.Properties.AshaWaterRayColor = working.AshaWaterRayColor;
+            room.Properties.AshaWaterRayIntensity = working.AshaWaterRayIntensity;
+            room.Properties.AshaWaterLightDepth = working.AshaWaterLightDepth;
+            _editor.RoomPropertiesChange(room);
+        }
+
         private int GetFlipMapSelectedIndex(Room room)
         {
             return room.Alternated ? ((comboFlipMap.Items.Count - 1 <= room.AlternateGroup) ? -1 : room.AlternateGroup + 1) : 0;
@@ -112,6 +251,7 @@ namespace TombEditor.ToolWindows
 
                 // Update the state of other controls
                 ReadRoomType();
+                butAshaWaterProperties.Enabled = room.Properties.Type == RoomType.Water && _editor.Level.Settings.GameVersion.Native() == TRVersion.Game.TR4;
                 panelRoomAmbientLight.BackColor = (room.Properties.AmbientLight * new Vector3(0.5f, 0.5f, 0.5f)).ToWinFormsColor();
                 comboReverberation.SelectedIndex = room.Properties.Reverberation < comboReverberation.Items.Count ? room.Properties.Reverberation : -1;
                 comboPortalShade.SelectedIndex = (int)room.Properties.LightInterpolationMode;

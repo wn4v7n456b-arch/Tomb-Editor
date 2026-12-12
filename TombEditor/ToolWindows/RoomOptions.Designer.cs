@@ -26,6 +26,7 @@
             cbFlagDamage = new DarkUI.Controls.DarkCheckBox();
             darkLabel15 = new DarkUI.Controls.DarkLabel();
             panelRoomAmbientLight = new DarkUI.Controls.DarkPanel();
+            butAshaWaterProperties = new DarkUI.Controls.DarkButton();
             darkLabel3 = new DarkUI.Controls.DarkLabel();
             cbNoLensflare = new DarkUI.Controls.DarkCheckBox();
             toolTip = new System.Windows.Forms.ToolTip(components);
@@ -443,6 +444,14 @@
             cbFlagNoCaustics.Tag = "SetRoomNoCaustics";
             cbFlagNoCaustics.Text = "No caustics";
             // 
+            // Asha water properties (water rooms only)
+            butAshaWaterProperties.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            butAshaWaterProperties.Location = new System.Drawing.Point(3, 237);
+            butAshaWaterProperties.Size = new System.Drawing.Size(279, 24);
+            butAshaWaterProperties.Name = "butAshaWaterProperties";
+            butAshaWaterProperties.Text = "Water properties...";
+            butAshaWaterProperties.Enabled = false;
+            butAshaWaterProperties.Click += butAshaWaterProperties_Click;
             // RoomOptions
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -476,16 +485,17 @@
             Controls.Add(darkLabel15);
             Controls.Add(comboRoom);
             Controls.Add(panelRoomAmbientLight);
+            Controls.Add(butAshaWaterProperties);
             Controls.Add(darkLabel3);
             Controls.Add(butRoomDown);
             Controls.Add(butEditRoomName);
             Controls.Add(butCropRoom);
             Controls.Add(butSplitRoom);
             DockText = "Room Options";
-            MinimumSize = new System.Drawing.Size(284, 236);
+            MinimumSize = new System.Drawing.Size(284, 264);
             Name = "RoomOptions";
             SerializationKey = "RoomOptions";
-            Size = new System.Drawing.Size(284, 236);
+            Size = new System.Drawing.Size(284, 264);
             ((System.ComponentModel.ISupportInitialize)numLightEffectStrength).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -509,6 +519,7 @@
         private DarkUI.Controls.DarkLabel darkLabel15;
         private TombLib.Controls.DarkSearchableComboBox comboRoom;
         private DarkUI.Controls.DarkPanel panelRoomAmbientLight;
+        private DarkUI.Controls.DarkButton butAshaWaterProperties;
         private DarkUI.Controls.DarkLabel darkLabel3;
         private DarkUI.Controls.DarkButton butRoomDown;
         private DarkUI.Controls.DarkButton butEditRoomName;

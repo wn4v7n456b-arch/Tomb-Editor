@@ -45,6 +45,29 @@ namespace TombLib.LevelData
         [DisplayName("Portal shade")]
         public RoomLightInterpolationMode LightInterpolationMode { get; set; } = RoomLightInterpolationMode.Default;
 
+        [DisplayName("Water: Underwater fog")]
+        public bool AshaWaterFogEnabled { get; set; } = false;
+        [DisplayName("Water: Fog density")]
+        public float AshaWaterFogDensity { get; set; } = 1.0f;
+        [DisplayName("Water: Visibility distance (world units)")]
+        public float AshaWaterVisibility { get; set; } = 6144.0f;
+        [DisplayName("Water: Colour absorption")]
+        public float AshaWaterAbsorption { get; set; } = 1.0f;
+        [DisplayName("Water: Caustic colour")]
+        public Vector3 AshaWaterCausticColor { get; set; } = new Vector3(0.6f, 0.9f, 0.9f);
+        [DisplayName("Water: Caustic intensity")]
+        public float AshaWaterCausticIntensity { get; set; } = 1.0f;
+        [DisplayName("Water: Shimmer intensity")]
+        public float AshaWaterShimmerIntensity { get; set; } = 0.12f;
+        [DisplayName("Water: Shimmer speed")]
+        public float AshaWaterShimmerSpeed { get; set; } = 1.0f;
+        [DisplayName("Water: Volumetric ray colour")]
+        public Vector3 AshaWaterRayColor { get; set; } = new Vector3(0.6f, 0.9f, 0.9f);
+        [DisplayName("Water: Volumetric ray intensity")]
+        public float AshaWaterRayIntensity { get; set; } = 0.35f;
+        [DisplayName("Water: Light penetration depth (world units)")]
+        public float AshaWaterLightDepth { get; set; } = 1536.0f;
+
         // Flags
         [DisplayName("Damage")]
         public bool FlagDamage { get; set; }
