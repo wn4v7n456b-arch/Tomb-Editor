@@ -131,7 +131,7 @@ namespace TombEditor.ToolWindows
             Toggle("Underwater fog", p => p.AshaWaterFogEnabled, (p, v) => p.AshaWaterFogEnabled = v);
             Number("Fog density", 0f, 4f, 0.05m, p => p.AshaWaterFogDensity, (p, v) => p.AshaWaterFogDensity = v);
             Number("Visibility distance (world units)", 256f, 65536f, 256m, p => p.AshaWaterVisibility, (p, v) => p.AshaWaterVisibility = v);
-            Number("Colour absorption", 0f, 4f, 0.05m, p => p.AshaWaterAbsorption, (p, v) => p.AshaWaterAbsorption = v);
+            Number("Absorption multiplier", 0f, 4f, 0.05m, p => p.AshaWaterAbsorption, (p, v) => p.AshaWaterAbsorption = v);
             Colour("Caustic colour", p => p.AshaWaterCausticColor, (p, v) => p.AshaWaterCausticColor = v);
             Number("Caustic intensity", 0f, 4f, 0.05m, p => p.AshaWaterCausticIntensity, (p, v) => p.AshaWaterCausticIntensity = v);
             Number("Shimmer intensity", 0f, 1f, 0.01m, p => p.AshaWaterShimmerIntensity, (p, v) => p.AshaWaterShimmerIntensity = v);
