@@ -147,6 +147,17 @@ namespace TombLib.LevelData.IO
         /**************/public static readonly ChunkId TextureLevelTexture2 = new ChunkId(new byte[] { 18 });
         /**************/public static readonly ChunkId TextureInvisible = new ChunkId(new byte[] { 17 });
         /******/public static readonly ChunkId RoomAmbientLight = ChunkId.FromString("TeAmbient");
+        /******/public static readonly ChunkId AshaWaterFogEnabled = ChunkId.FromString("AshaWaterFogEnabled");
+        /******/public static readonly ChunkId AshaWaterFogDensity = ChunkId.FromString("AshaWaterFogDensity");
+        /******/public static readonly ChunkId AshaWaterVisibility = ChunkId.FromString("AshaWaterVisibility");
+        /******/public static readonly ChunkId AshaWaterAbsorption = ChunkId.FromString("AshaWaterAbsorption");
+        /******/public static readonly ChunkId AshaWaterCausticColor = ChunkId.FromString("AshaWaterCausticColor");
+        /******/public static readonly ChunkId AshaWaterCausticIntensity = ChunkId.FromString("AshaWaterCausticIntensity");
+        /******/public static readonly ChunkId AshaWaterShimmerIntensity = ChunkId.FromString("AshaWaterShimmerIntensity");
+        /******/public static readonly ChunkId AshaWaterShimmerSpeed = ChunkId.FromString("AshaWaterShimmerSpeed");
+        /******/public static readonly ChunkId AshaWaterRayColor = ChunkId.FromString("AshaWaterRayColor");
+        /******/public static readonly ChunkId AshaWaterRayIntensity = ChunkId.FromString("AshaWaterRayIntensity");
+        /******/public static readonly ChunkId AshaWaterLightDepth = ChunkId.FromString("AshaWaterLightDepth");
         /******/public static readonly ChunkId RoomAlternate = ChunkId.FromString("TeAlternate");
         /**********/public static readonly ChunkId AlternateRoom = ChunkId.FromString("TeRoom");
         /**********/public static readonly ChunkId AlternateGroup = ChunkId.FromString("TeGroup");

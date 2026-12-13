@@ -168,6 +168,10 @@ namespace TombLib.LevelData.Compilers
                 WriteAshaCausticsPolygonMap();
             }
 
+            // Export water settings alongside (not instead of) the existing caustics metadata.
+            cancelToken.ThrowIfCancellationRequested();
+            if (_level.Settings.GameVersion.Native() == TRVersion.Game.TR4)
+                WriteAshaWaterProperties();
             // Needed to make decision about backup (delete or restore)
             _compiledSuccessfully = !cancelToken.IsCancellationRequested;
 
@@ -180,6 +184,62 @@ namespace TombLib.LevelData.Compilers
                 OverlapCount = _overlaps.Length,
                 ObjectTextureCount = _textureInfoManager.TexInfoCount,
             };
+        }
+
+        // Versioned companion file preserves the classic TR4 binary layout.
+        // Its fingerprint guards against stale data from a different build.
+        private string AshaWaterTemp => _dest + ".ashawater.tmp";
+        private string AshaWaterFinal => _finalDest + ".ashawater";
+
+        private void WriteAshaWaterProperties()
+        {
+            ulong fingerprint = 14695981039346656037UL;
+            using (var levelFile = File.OpenRead(_dest))
+            {
+                var buffer = new byte[65536];
+                int count;
+                while ((count = levelFile.Read(buffer, 0, buffer.Length)) > 0)
+                    for (int i = 0; i < count; ++i)
+                        fingerprint = unchecked((fingerprint ^ buffer[i]) * 1099511628211UL);
+            }
+            string F(float value) => value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
+            string V(Vector3 color) => F(color.X) + " " + F(color.Y) + " " + F(color.Z);
+            using var output = new StreamWriter(AshaWaterTemp, false, new System.Text.UTF8Encoding(false));
+            output.WriteLine("ASHA_WATER 1 " + fingerprint.ToString("X16", System.Globalization.CultureInfo.InvariantCulture));
+            foreach (var room in _sortedRooms.Where(r => r != null && r.Properties.Type == RoomType.Water)
+                .OrderBy(r => _roomRemapping[r]))
+            {
+                var p = room.Properties;
+                output.WriteLine(string.Join(" ", new[]
+                {
+                    _roomRemapping[room].ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    p.AshaWaterFogEnabled ? "1" : "0",
+                    V(p.AmbientLight),
+                    F(p.AshaWaterFogDensity), F(p.AshaWaterVisibility), F(p.AshaWaterAbsorption),
+                    V(p.AshaWaterCausticColor), p.FlagNoCaustics ? "0" : F(p.AshaWaterCausticIntensity),
+                    F(p.AshaWaterShimmerIntensity), F(p.AshaWaterShimmerSpeed),
+                    V(p.AshaWaterRayColor), F(p.AshaWaterRayIntensity), F(p.AshaWaterLightDepth)
+                }));
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            // Publish only after the level has been committed.
+            try
+            {
+                base.Dispose(disposing);
+                if (_compiledSuccessfully && _level.Settings.GameVersion.Native() == TRVersion.Game.TR4)
+                {
+                    File.Move(AshaWaterTemp, AshaWaterFinal, true);
+                    _progressReporter.ReportInfo("Asha water properties: " + AshaWaterFinal);
+                }
+            }
+            finally
+            {
+                if (File.Exists(AshaWaterTemp))
+                    File.Delete(AshaWaterTemp);
+            }
         }
 
         private void WriteAshaCausticsPolygonMap()
