@@ -1073,6 +1073,12 @@ namespace TombLib.LevelData.IO
                         room.Properties.AshaWaterRayIntensity = chunkIO.ReadChunkFloat(chunkSize2);
                     else if (id2 == Prj2Chunks.AshaWaterLightDepth)
                         room.Properties.AshaWaterLightDepth = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterSurfaceRoughness)
+                        room.Properties.AshaWaterSurfaceRoughness = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterMicroRipples)
+                        room.Properties.AshaWaterMicroRipples = chunkIO.ReadChunkFloat(chunkSize2);
+                    else if (id2 == Prj2Chunks.AshaWaterSurfaceHighlights)
+                        room.Properties.AshaWaterSurfaceHighlights = chunkIO.ReadChunkFloat(chunkSize2);
                     else if (id2 == Prj2Chunks.RoomFlagCold)
                         room.Properties.FlagCold = chunkIO.ReadChunkBool(chunkSize2);
                     else if (id2 == Prj2Chunks.RoomFlagNoCaustics)

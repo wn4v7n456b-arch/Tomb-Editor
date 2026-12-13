@@ -49,7 +49,7 @@ namespace TombEditor.ToolWindows
             using var dialog = new System.Windows.Forms.Form
             {
                 Text = "Asha Water Properties",
-                ClientSize = new System.Drawing.Size(460, 510),
+                ClientSize = new System.Drawing.Size(500, 650),
                 StartPosition = System.Windows.Forms.FormStartPosition.CenterParent,
                 FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog,
                 MinimizeBox = false, MaximizeBox = false, ShowInTaskbar = false,
@@ -141,6 +141,10 @@ namespace TombEditor.ToolWindows
             Colour("Volumetric ray colour", p => p.AshaWaterRayColor, (p, v) => p.AshaWaterRayColor = v);
             Number("Volumetric ray intensity", 0f, 2f, 0.025m, p => p.AshaWaterRayIntensity, (p, v) => p.AshaWaterRayIntensity = v);
             Number("Light penetration depth (world units)", 64f, 32768f, 64m, p => p.AshaWaterLightDepth, (p, v) => p.AshaWaterLightDepth = v);
+            Number("Surface roughness", 0f, 1f, 0.01m, p => p.AshaWaterSurfaceRoughness, (p, v) => p.AshaWaterSurfaceRoughness = v);
+            Number("Micro-ripple strength", 0f, 1f, 0.01m, p => p.AshaWaterMicroRipples, (p, v) => p.AshaWaterMicroRipples = v);
+            Number("Surface highlight intensity", 0f, 2f, 0.05m, p => p.AshaWaterSurfaceHighlights, (p, v) => p.AshaWaterSurfaceHighlights = v);
+            Row("Connected pools share surface settings", new System.Windows.Forms.Label { Text = "Shared", AutoSize = true });
             var reset = new System.Windows.Forms.Button { Text = "Reset to defaults", AutoSize = true };
             reset.Click += (s, a) =>
             {

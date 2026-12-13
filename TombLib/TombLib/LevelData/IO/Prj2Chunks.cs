@@ -158,6 +158,9 @@ namespace TombLib.LevelData.IO
         /******/public static readonly ChunkId AshaWaterRayColor = ChunkId.FromString("AshaWaterRayColor");
         /******/public static readonly ChunkId AshaWaterRayIntensity = ChunkId.FromString("AshaWaterRayIntensity");
         /******/public static readonly ChunkId AshaWaterLightDepth = ChunkId.FromString("AshaWaterLightDepth");
+        /******/public static readonly ChunkId AshaWaterSurfaceRoughness = ChunkId.FromString("AshaWaterSurfaceRoughness");
+        /******/public static readonly ChunkId AshaWaterMicroRipples = ChunkId.FromString("AshaWaterMicroRipples");
+        /******/public static readonly ChunkId AshaWaterSurfaceHighlights = ChunkId.FromString("AshaWaterSurfaceHighlights");
         /******/public static readonly ChunkId RoomAlternate = ChunkId.FromString("TeAlternate");
         /**********/public static readonly ChunkId AlternateRoom = ChunkId.FromString("TeRoom");
         /**********/public static readonly ChunkId AlternateGroup = ChunkId.FromString("TeGroup");

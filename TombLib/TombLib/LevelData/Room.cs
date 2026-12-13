@@ -67,6 +67,12 @@ namespace TombLib.LevelData
         public float AshaWaterRayIntensity { get; set; } = 0.35f;
         [DisplayName("Water: Light penetration depth (world units)")]
         public float AshaWaterLightDepth { get; set; } = 1536.0f;
+        [DisplayName("Water: Surface roughness")]
+        public float AshaWaterSurfaceRoughness { get; set; } = 0.16f;
+        [DisplayName("Water: Micro-ripple strength")]
+        public float AshaWaterMicroRipples { get; set; } = 0.18f;
+        [DisplayName("Water: Surface highlight intensity")]
+        public float AshaWaterSurfaceHighlights { get; set; } = 1.0f;
 
         // Flags
         [DisplayName("Damage")]

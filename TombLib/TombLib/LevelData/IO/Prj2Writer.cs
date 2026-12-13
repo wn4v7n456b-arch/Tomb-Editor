@@ -570,6 +570,9 @@ namespace TombLib.LevelData.IO
                             chunkIO.WriteChunkVector3(Prj2Chunks.AshaWaterRayColor, room.Properties.AshaWaterRayColor);
                             chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterRayIntensity, room.Properties.AshaWaterRayIntensity);
                             chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterLightDepth, room.Properties.AshaWaterLightDepth);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterSurfaceRoughness, room.Properties.AshaWaterSurfaceRoughness);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterMicroRipples, room.Properties.AshaWaterMicroRipples);
+                            chunkIO.WriteChunkFloat(Prj2Chunks.AshaWaterSurfaceHighlights, room.Properties.AshaWaterSurfaceHighlights);
                         }
                         chunkIO.WriteChunkBool(Prj2Chunks.RoomFlagCold, room.Properties.FlagCold);
                         chunkIO.WriteChunkBool(Prj2Chunks.RoomFlagNoCaustics, room.Properties.FlagNoCaustics);

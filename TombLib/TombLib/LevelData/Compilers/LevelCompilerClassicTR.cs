@@ -205,7 +205,7 @@ namespace TombLib.LevelData.Compilers
             string F(float value) => value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
             string V(Vector3 color) => F(color.X) + " " + F(color.Y) + " " + F(color.Z);
             using var output = new StreamWriter(AshaWaterTemp, false, new System.Text.UTF8Encoding(false));
-            output.WriteLine("ASHA_WATER 1 " + fingerprint.ToString("X16", System.Globalization.CultureInfo.InvariantCulture));
+            output.WriteLine("ASHA_WATER 2 " + fingerprint.ToString("X16", System.Globalization.CultureInfo.InvariantCulture));
             foreach (var room in _sortedRooms.Where(r => r != null && r.Properties.Type == RoomType.Water)
                 .OrderBy(r => _roomRemapping[r]))
             {
@@ -218,7 +218,8 @@ namespace TombLib.LevelData.Compilers
                     F(p.AshaWaterFogDensity), F(p.AshaWaterVisibility), F(p.AshaWaterAbsorption),
                     V(p.AshaWaterCausticColor), p.FlagNoCaustics ? "0" : F(p.AshaWaterCausticIntensity),
                     F(p.AshaWaterShimmerIntensity), F(p.AshaWaterShimmerSpeed),
-                    V(p.AshaWaterRayColor), F(p.AshaWaterRayIntensity), F(p.AshaWaterLightDepth)
+                    V(p.AshaWaterRayColor), F(p.AshaWaterRayIntensity), F(p.AshaWaterLightDepth),
+                    F(p.AshaWaterSurfaceRoughness), F(p.AshaWaterMicroRipples), F(p.AshaWaterSurfaceHighlights)
                 }));
             }
         }
