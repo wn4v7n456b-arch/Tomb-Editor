@@ -161,7 +161,7 @@ namespace TombLib.LevelData.Compilers
 
             // Export against actual compiled room IDs, not editor indices.
             cancelToken.ThrowIfCancellationRequested();
-            if (_level.Settings.GameVersion == TRVersion.Game.TR4)
+            if (_level.Settings.GameVersion.Native() == TRVersion.Game.TR4)
                 WriteAshaWaterProperties();
             _compiledSuccessfully = !cancelToken.IsCancellationRequested;
 
@@ -219,7 +219,7 @@ namespace TombLib.LevelData.Compilers
             try
             {
                 base.Dispose(disposing);
-                if (_compiledSuccessfully && _level.Settings.GameVersion == TRVersion.Game.TR4)
+                if (_compiledSuccessfully && _level.Settings.GameVersion.Native() == TRVersion.Game.TR4)
                 {
                     File.Move(AshaWaterTemp, AshaWaterFinal, true);
                     _progressReporter.ReportInfo("Asha water properties: " + AshaWaterFinal);
